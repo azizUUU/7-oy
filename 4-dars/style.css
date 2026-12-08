@@ -1,0 +1,15 @@
+#buttonNew{
+    position: fixed;
+    top: 150px;
+    right: 700px;
+    background-color: green;
+    border: 1px solid black;
+    border-radius: 10px;
+    color: white;
+    font-size: 20px;
+}
+img{
+    position: fixed;
+    top: 250px;
+    right: 600px;
+}

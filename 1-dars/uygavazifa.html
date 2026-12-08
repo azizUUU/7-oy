@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed Typing Mini-O‘yini</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .game-card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .timer-danger {
+      color: #d92d20;
+    }
+
+    .hint {
+      font-size: 18px;
+      color: #1f2937;
+      margin-bottom: 16px;
+      min-height: 28px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #restartBtn {
+      display: none;
+      margin-top: 14px;
+      background: #16a34a;
+    }
+
+    #restartBtn:hover {
+      background: #15803d;
+    }
+
+    #resultEl {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-card">
+    <div class="status-bar">
+      <div>Vaqt: <span id="timerEl">8</span>s</div>
+      <div>Ball: <span id="scoreEl">0</span></div>
+    </div>
+
+    <div id="progressEl">So‘z: 1 / 6</div>
+    <div id="hintEl" class="hint"></div>
+
+    <input type="text" id="inputEl" placeholder="So‘zni kiriting..." autocomplete="off" />
+    <br />
+    <button id="btnEl">Tekshirish</button>
+
+    <div id="resultEl"></div>
+    <button id="restartBtn">Qayta boshlash</button>
+  </div>
+
+  <script src="uygavazifa.js"></script>
+</body>
+</html>
