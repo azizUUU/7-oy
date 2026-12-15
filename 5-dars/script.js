@@ -15,7 +15,7 @@ async function fetchProducts() {
             return `
                 <div class="product-card">
                     <div>
-                        <img src="${product.image}" alt="${product.title}" class="product-image">
+                        <img  class="product-image" src="${product.image}" alt="${product.title}">
                         <div class="product-category">${product.category}</div>
                         <h2 class="product-title">${product.title}</h2>
                     </div>
