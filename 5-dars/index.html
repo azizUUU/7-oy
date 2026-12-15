@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mini Online Do'kon</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <form id="form" action="">
-        <input id="name" type="text" placeholder="Name">
-        <input id="email" type="text" placeholder="Email...">
-        <input id="phone" type="text" placeholder="Phone...">
-        <button type="submit">Submit</button>
-    </form>
-    <div id="result"></div>
-    <div id="allElements"></div>
+    <div class="container">
+        <header class="header">
+            <h1 id="page-title">Barcha mahsulotlar</h1>
+        </header>
+        <div id="loading" class="loading">Mahsulotlar yuklanmoqda...</div>
+        <div class="Card" id="card"></div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
