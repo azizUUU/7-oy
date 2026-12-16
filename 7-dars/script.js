@@ -1,47 +1,84 @@
-const form = document.getElementById("form")
-const name = document.getElementById("name")
-const email = document.getElementById("email")
-const phone = document.getElementById("phone")
-const mainWrapper = document.getElementById("AllElement")
+const form = document.getElementById("form");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const mainWrapper = document.getElementById("AllElement");
 
-const API_URL = "https://6b1940ea024dcaf4a4c203ca.mockapi.io/users";
+const API_URL = "https://6b1940ea024dcaf4a4c203ca.mockapi.io/products";
 
 form.addEventListener("submit", async function (e) {
     e.preventDefault();
-    const NewData = {
-        fullName: name.value,
-        email: email.value,
-        phone: phone.value
+
+    const newData = {
+        name: nameInput.value,
+        email: emailInput.value,
+        phone: phoneInput.value
     };
-})
-try {
-    await fetch(API_URL,
-        {
-            method: "POST",
-            headers: {"Content type": "application/json"},
-            body: JSON.stringify(NewData)
-        }
-    )
-    form.reset();
-    getUsers();
-} catch (error) {
-    console.log(error);
-}
-async function getUsers() {
+
     try {
-        const responce = await fetch(API_URL);
-        const data = await responce.json();
-        const cardlarHTMl = data.map((user) => `
-        <div class = "card">
-        <h3>$(user.fullName)</h3>
-        <h3>$(user.email)</h3>
-        <p>$(user.phone)</p>
-        <button onclick = "updateUser('$(user.id)','$(user.fullName)', '$(user.email)"></button>
-        <button onclick = "deleteUser('$(user.id)')">DELETE</button>
-        </div>
+        await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newData)
+        });
+
+        form.reset();
+        getProducts();
+    } catch (error) {
+        console.log(error);
+    }
+});
+
+async function getProducts() {
+    try {
+        const response = await fetch(API_URL);
+        const data = await response.json();
+
+        const cardsHTML = data.map((product) => `
+            <div class="card">
+                <h3>${product.name}</h3>
+                <p>${product.email}</p>
+                <p>${product.phone}</p>
+                <button onclick="updateProduct('${product.id}', '${product.name}', '${product.email}', '${product.phone}')">EDIT</button>
+                <button onclick="deleteProduct('${product.id}')">DELETE</button>
+            </div>
         `).join("");
-        mainWrapper.innerHTML = cardlarHTMl;
+
+        mainWrapper.innerHTML = cardsHTML;
     } catch (error) {
         console.log(error);
     }
 }
+
+async function deleteProduct(id) {
+    try {
+        await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        getProducts();
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+async function updateProduct(id, currentName, currentEmail, currentPhone) {
+    const updatedName = prompt("name:", currentName);
+    const updatedEmail = prompt("email:", currentEmail);
+    const updatedPhone = prompt("phone:", currentPhone);
+    if (!updatedName || !updatedEmail || !updatedPhone) return;
+
+    try {
+        await fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: updatedName,
+                email: updatedEmail,
+                phone: updatedPhone
+            })
+        });
+        getProducts();
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+getProducts();
